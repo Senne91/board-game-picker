@@ -16,11 +16,9 @@
     </li>
   </ul>
 
-  <!--
-    EXERCISE: show the categories of this game as tags. Use this markup:
-
-    <ul class="tags">
-      <li class="tag">strategy</li>
-    </ul>
-  -->
+  <ul class="tags">
+    @for (category of game().categories; track category) {
+      <li class="tag">{{ category }}</li>
+    }
+  </ul>
 </article>
