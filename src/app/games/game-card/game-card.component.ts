@@ -1,4 +1,4 @@
-import { Component, input } from '@angular/core';
+import { Component, input, output } from '@angular/core';
 import { BoardGame } from '../board-game';
 
 @Component({
@@ -9,4 +9,8 @@ import { BoardGame } from '../board-game';
 })
 export class GameCardComponent {
   readonly game = input.required<BoardGame>();
+  readonly isFavorite = input(false);
+
+  // The card only reports the click; the parent decides what a favorite is.
+  readonly favoriteToggle = output<void>();
 }
