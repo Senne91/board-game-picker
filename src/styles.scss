@@ -1,0 +1,491 @@
+/*
+ * Board Game Picker: global styles.
+ *
+ * Part 1 is active: design tokens and styles that many components share.
+ * Part 2 is commented out: the styles of components you build during the course.
+ * When you create a component, move its block into the component's own .scss file
+ * and remove the comment markers. Angular then scopes those styles to that component.
+ */
+
+// =============================================================================
+// PART 1 - GLOBAL (active)
+// =============================================================================
+
+// ---------- Design tokens ----------
+// CSS custom properties, so component styles can use them too: var(--color-primary)
+:root {
+  --color-bg: #faf6ef;
+  --color-surface: #ffffff;
+  --color-text: #2b2420;
+  --color-muted: #6f655d;
+  --color-border: #e6ddd1;
+  --color-primary: #b5482f;
+  --color-primary-dark: #8f3622;
+  --color-accent: #2f6f6a;
+  --color-light: #3d8b5a;
+  --color-medium: #c98a1b;
+  --color-heavy: #a33a3a;
+  --color-error: #b3261e;
+  --color-error-bg: #fbeaea;
+
+  --radius: 10px;
+  --shadow: 0 1px 2px rgb(0 0 0 / 0.06), 0 4px 12px rgb(0 0 0 / 0.06);
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 1rem;
+  --space-4: 1.5rem;
+  --space-5: 2.5rem;
+  --content-width: 1100px;
+  --font: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+
+// ---------- Base ----------
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font);
+  color: var(--color-text);
+  background: var(--color-bg);
+  line-height: 1.5;
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.2;
+  margin: 0 0 var(--space-2);
+}
+
+a {
+  color: var(--color-primary);
+}
+
+// ---------- Buttons ----------
+.button {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+
+  &:hover {
+    border-color: var(--color-primary);
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  &--primary {
+    background: var(--color-primary);
+    border-color: var(--color-primary);
+    color: #fff;
+
+    &:hover {
+      background: var(--color-primary-dark);
+    }
+  }
+}
+
+// ---------- Form controls (filters and forms) ----------
+input,
+select,
+textarea {
+  font: inherit;
+  padding: var(--space-2);
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  background: #fff;
+  color: var(--color-text);
+}
+
+input:focus,
+select:focus,
+textarea:focus,
+.button:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 1px;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+
+  label {
+    font-weight: 600;
+    font-size: 0.9rem;
+  }
+
+  &.is-invalid {
+    input,
+    select,
+    textarea {
+      border-color: var(--color-error);
+    }
+  }
+}
+
+.field-error {
+  margin: 0;
+  color: var(--color-error);
+  font-size: 0.85rem;
+}
+
+// ---------- Loading, error and empty states (list and detail page) ----------
+.status {
+  padding: var(--space-4);
+  text-align: center;
+  color: var(--color-muted);
+
+  &--error {
+    color: var(--color-error);
+    background: var(--color-error-bg);
+    border-radius: var(--radius);
+  }
+}
+
+.empty-state {
+  padding: var(--space-5) var(--space-3);
+  text-align: center;
+  color: var(--color-muted);
+  border: 2px dashed var(--color-border);
+  border-radius: var(--radius);
+}
+
+// ---------- Complexity badge (card and detail page) ----------
+.badge {
+  display: inline-block;
+  padding: 0 var(--space-2);
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: #fff;
+
+  &--light {
+    background: var(--color-light);
+  }
+
+  &--medium {
+    background: var(--color-medium);
+  }
+
+  &--heavy {
+    background: var(--color-heavy);
+  }
+}
+
+// ---------- Category tags (card and detail page) ----------
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.tag {
+  padding: 0 var(--space-2);
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  font-size: 0.8rem;
+  color: var(--color-muted);
+}
+
+// =============================================================================
+// PART 2 - COMPONENT STYLES (commented out)
+// Move each block to the component named in its title.
+// =============================================================================
+
+/* ---------- game-list.component.scss (step 01, filters from step 02) ----------
+
+:host {
+  // Fill the page height: filters and result count stay put, only the list scrolls.
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+}
+
+.game-list {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  align-content: start; // don't stretch the rows when only a few games are left
+  // Room for the card shadows, which the scroll area would otherwise cut off.
+  margin: 0 calc(-1 * var(--space-2));
+  padding: var(--space-1) var(--space-2) var(--space-2);
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: var(--space-3);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.result-count {
+  flex: none;
+  color: var(--color-muted);
+  margin: 0 0 var(--space-3);
+}
+
+.filters {
+  flex: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  align-items: flex-end;
+  margin-bottom: var(--space-4);
+  padding: var(--space-3);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+
+  &__field {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+    font-size: 0.9rem;
+    font-weight: 600;
+
+    &--grow {
+      flex: 1 1 220px;
+    }
+  }
+}
+
+---------- end of game-list.component.scss ---------- */
+
+/* ---------- game-card.component.scss (step 01, favorite button from step 03) ----------
+
+.game-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  height: 100%;
+  padding: var(--space-3);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+
+  &__title {
+    font-size: 1.15rem;
+    margin: 0;
+    padding-right: 2.5rem;
+
+    a {
+      color: inherit;
+      text-decoration: none;
+
+      &:hover {
+        color: var(--color-primary);
+      }
+    }
+  }
+
+  &__description {
+    margin: 0;
+    color: var(--color-muted);
+    font-size: 0.95rem;
+    flex: 1;
+  }
+}
+
+.game-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-3);
+  font-size: 0.9rem;
+  color: var(--color-muted);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.favorite-button {
+  position: absolute;
+  top: var(--space-2);
+  right: var(--space-2);
+  width: 2.25rem;
+  height: 2.25rem;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  font-size: 1.35rem;
+  line-height: 1;
+  color: var(--color-border);
+  cursor: pointer;
+
+  &:hover,
+  &.is-favorite {
+    color: var(--color-primary);
+  }
+}
+
+---------- end of game-card.component.scss ---------- */
+
+/* ---------- player-count-picker.component.scss (step 02) ----------
+
+.player-picker {
+  display: inline-flex;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  overflow: hidden;
+
+  button {
+    min-width: 2.25rem;
+    padding: var(--space-2);
+    border: 0;
+    border-right: 1px solid var(--color-border);
+    background: #fff;
+    font: inherit;
+    cursor: pointer;
+
+    &:last-child {
+      border-right: 0;
+    }
+
+    &.is-selected {
+      background: var(--color-accent);
+      color: #fff;
+      font-weight: 700;
+    }
+  }
+}
+
+---------- end of player-count-picker.component.scss ---------- */
+
+/* ---------- game-detail.component.scss (step 05) ----------
+
+.back-link {
+  display: inline-block;
+  margin-bottom: var(--space-3);
+  font-weight: 600;
+}
+
+.detail {
+  padding: var(--space-4);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+
+  &__header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: var(--space-3);
+    margin-bottom: var(--space-3);
+  }
+
+  &__facts {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: var(--space-3);
+    margin: var(--space-4) 0;
+
+    dt {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      color: var(--color-muted);
+    }
+
+    dd {
+      margin: 0;
+      font-weight: 600;
+    }
+  }
+}
+
+---------- end of game-detail.component.scss ---------- */
+
+/* ---------- add to app.component.scss (navigation from step 05, login switch from step 06) ----------
+
+.app-nav {
+  margin-left: auto;
+  display: flex;
+  gap: var(--space-3);
+  align-items: center;
+
+  a {
+    color: #fff;
+    text-decoration: none;
+    font-weight: 600;
+    opacity: 0.85;
+
+    &:hover,
+    &.is-active {
+      opacity: 1;
+      text-decoration: underline;
+    }
+  }
+}
+
+.login-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: #fff;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+---------- end of app.component.scss additions ---------- */
+
+/* ---------- game-form.component.scss (step 07) ----------
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  max-width: 640px;
+  padding: var(--space-4);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+}
+
+.form-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+
+  > .form-field {
+    flex: 1 1 140px;
+  }
+}
+
+.form-error {
+  margin: 0;
+  padding: var(--space-2) var(--space-3);
+  color: var(--color-error);
+  background: var(--color-error-bg);
+  border-radius: 6px;
+}
+
+.form-actions {
+  display: flex;
+  gap: var(--space-2);
+  justify-content: flex-end;
+}
+
+---------- end of game-form.component.scss ---------- */
