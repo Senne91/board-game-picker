@@ -14,16 +14,24 @@ export class GameListComponent {
 
   protected readonly searchTerm = signal('');
   protected readonly playerCount = signal<number | null>(null);
+  protected readonly maxPlayTime = signal<number | null>(null);
 
   // Recalculates automatically whenever one of the signals it reads changes.
   protected readonly filteredGames = computed(() => {
     const term = this.searchTerm().trim().toLowerCase();
     const players = this.playerCount();
+    const maxTime = this.maxPlayTime();
 
     return this.games.filter(
       (game) =>
         game.name.toLowerCase().includes(term) &&
-        (players === null || (game.minPlayers <= players && players <= game.maxPlayers)),
+        (players === null || (game.minPlayers <= players && players <= game.maxPlayers)) &&
+        (maxTime === null || game.playTimeMinutes <= maxTime),
     );
   });
+
+  protected setMaxPlayTime(value: string) {
+    // A <select> always gives a string: '' means "any".
+    this.maxPlayTime.set(value === '' ? null : Number(value));
+  }
 }
