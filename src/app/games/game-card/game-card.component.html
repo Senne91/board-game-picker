@@ -1,0 +1,26 @@
+<article class="game-card">
+  <h2 class="game-card__title">{{ game().name }}</h2>
+  <p class="game-card__description">{{ game().description }}</p>
+
+  <ul class="game-meta">
+    <li>
+      @if (game().minPlayers === game().maxPlayers) {
+        {{ game().minPlayers }} players
+      } @else {
+        {{ game().minPlayers }}–{{ game().maxPlayers }} players
+      }
+    </li>
+    <li>{{ game().playTimeMinutes }} min</li>
+    <li>
+      <span [class]="'badge badge--' + game().complexity">{{ game().complexity }}</span>
+    </li>
+  </ul>
+
+  <!--
+    EXERCISE: show the categories of this game as tags. Use this markup:
+
+    <ul class="tags">
+      <li class="tag">strategy</li>
+    </ul>
+  -->
+</article>

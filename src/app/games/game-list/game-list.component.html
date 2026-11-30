@@ -1,0 +1,7 @@
+<ul class="game-list">
+  @for (game of games; track game.id) {
+    <li>
+      <app-game-card [game]="game" />
+    </li>
+  }
+</ul>
