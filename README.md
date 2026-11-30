@@ -23,12 +23,10 @@ Open <http://localhost:4200>.
 
 ## How the steps work
 
-A step with an exercise has two branches:
+Every step has two branches:
 
 - `step-NN-<topic>`: the code after the demo. This is where you start the exercise.
 - `step-NN-<topic>-solution`: the same code with the exercise solved. The next demo starts from here.
-
-A step without an exercise only has the first branch, and the next demo starts from there.
 
 ```bash
 git stash -u                               # put your own changes aside (-u: also new files)
@@ -54,7 +52,7 @@ git switch step-01-components-solution     # or: jump to the solution
 | `step-07-forms` | A form to add a game, with validation |
 | `final` | Everything, including the final exercise |
 
-Steps with an exercise also have a `-solution` branch; `git branch -a` shows which ones.
+Each step from 01 on also has its `-solution` branch.
 
 ## Styling
 
