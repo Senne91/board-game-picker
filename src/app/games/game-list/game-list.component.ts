@@ -1,13 +1,29 @@
-import { Component } from '@angular/core';
+import { Component, computed, signal } from '@angular/core';
 import { GameCardComponent } from '../game-card/game-card.component';
 import { GAMES } from '../games.data';
+import { PlayerCountPickerComponent } from '../player-count-picker/player-count-picker.component';
 
 @Component({
-  imports: [GameCardComponent],
+  imports: [GameCardComponent, PlayerCountPickerComponent],
   selector: 'app-game-list',
   styleUrl: './game-list.component.scss',
   templateUrl: './game-list.component.html',
 })
 export class GameListComponent {
   protected readonly games = GAMES;
+
+  protected readonly searchTerm = signal('');
+  protected readonly playerCount = signal<number | null>(null);
+
+  // Recalculates automatically whenever one of the signals it reads changes.
+  protected readonly filteredGames = computed(() => {
+    const term = this.searchTerm().trim().toLowerCase();
+    const players = this.playerCount();
+
+    return this.games.filter(
+      (game) =>
+        game.name.toLowerCase().includes(term) &&
+        (players === null || (game.minPlayers <= players && players <= game.maxPlayers)),
+    );
+  });
 }

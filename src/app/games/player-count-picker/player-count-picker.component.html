@@ -1,0 +1,7 @@
+<div class="player-picker" role="group" aria-label="Number of players">
+  @for (option of options; track option) {
+    <button type="button" [class.is-selected]="count() === option" (click)="select(option)">
+      {{ option }}
+    </button>
+  }
+</div>
