@@ -159,6 +159,7 @@ textarea:focus,
 }
 
 .empty-state {
+  grid-column: 1 / -1; // span the full width when it sits inside a grid
   padding: var(--space-5) var(--space-3);
   text-align: center;
   color: var(--color-muted);
@@ -212,37 +213,6 @@ textarea:focus,
 // PART 2 - COMPONENT STYLES (commented out)
 // Move each block to the component named in its title.
 // =============================================================================
-
-/* ---------- player-count-picker.component.scss (step 02) ----------
-
-.player-picker {
-  display: inline-flex;
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius);
-  overflow: hidden;
-
-  button {
-    min-width: 2.25rem;
-    padding: var(--space-2);
-    border: 0;
-    border-right: 1px solid var(--color-border);
-    background: #fff;
-    font: inherit;
-    cursor: pointer;
-
-    &:last-child {
-      border-right: 0;
-    }
-
-    &.is-selected {
-      background: var(--color-accent);
-      color: #fff;
-      font-weight: 700;
-    }
-  }
-}
-
----------- end of player-count-picker.component.scss ---------- */
 
 /* ---------- game-detail.component.scss (step 05) ----------
 

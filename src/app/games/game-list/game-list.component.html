@@ -1,7 +1,47 @@
+<section class="filters">
+  <label class="filters__field filters__field--grow">
+    Search
+    <input
+      #searchInput
+      type="search"
+      placeholder="Name of the game"
+      (input)="searchTerm.set(searchInput.value)"
+    />
+  </label>
+
+  <div class="filters__field">
+    Players
+    <app-player-count-picker [(count)]="playerCount" />
+  </div>
+
+  <!--
+    EXERCISE: add a filter on maximum play time, like the search field.
+    1. In game-list.component.ts: a signal maxPlayTime of type number | null, starting at null.
+    2. Use the markup below, and update the signal when the selection changes.
+       Watch out: a select always gives a string, also for "Any" (an empty string).
+    3. Add a condition to filteredGames: the play time must be at most maxPlayTime.
+
+    <label class="filters__field">
+      Max. play time
+      <select>
+        <option value="">Any</option>
+        <option value="30">30 min</option>
+        <option value="60">60 min</option>
+        <option value="90">90 min</option>
+        <option value="120">120 min</option>
+      </select>
+    </label>
+  -->
+</section>
+
+<p class="result-count">Showing {{ filteredGames().length }} of {{ games.length }} games</p>
+
 <ul class="game-list">
-  @for (game of games; track game.id) {
+  @for (game of filteredGames(); track game.id) {
     <li>
       <app-game-card [game]="game" />
     </li>
+  } @empty {
+    <li class="empty-state">No games match tonight's plans.</li>
   }
 </ul>
