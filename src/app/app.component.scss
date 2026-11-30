@@ -1,0 +1,55 @@
+// Styles of the AppComponent only: Angular scopes them to this component's template.
+
+// The app fills the window: the header stays put, the page below it gets the remaining height.
+:host {
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+}
+
+.app-header {
+  flex: none;
+  background: var(--color-primary);
+  color: #fff;
+
+  &__inner {
+    max-width: var(--content-width);
+    margin: 0 auto;
+    padding: var(--space-4) var(--space-3);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--space-2) var(--space-4);
+  }
+
+  &__title {
+    font-size: 1.75rem;
+    margin: 0;
+  }
+
+  &__tagline {
+    margin: 0;
+    opacity: 0.85;
+    font-style: italic;
+  }
+}
+
+.app-main {
+  flex: 1;
+  min-height: 0; // a flex child may shrink below its content; without this, nothing scrolls
+  overflow-y: auto; // pages that don't manage their own scrolling just scroll here
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: var(--content-width);
+  margin: 0 auto;
+  padding: var(--space-4) var(--space-3) var(--space-5);
+}
+
+.placeholder {
+  color: var(--color-muted);
+  text-align: center;
+  padding: var(--space-5) 0;
+  border: 2px dashed var(--color-border);
+  border-radius: var(--radius);
+}
