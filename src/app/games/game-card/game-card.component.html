@@ -1,4 +1,14 @@
 <article class="game-card">
+  <button
+    type="button"
+    class="favorite-button"
+    aria-label="Toggle favorite"
+    [class.is-favorite]="isFavorite()"
+    (click)="favoriteToggle.emit()"
+  >
+    ★
+  </button>
+
   <h2 class="game-card__title">{{ game().name }}</h2>
   <p class="game-card__description">{{ game().description }}</p>
 

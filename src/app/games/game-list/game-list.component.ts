@@ -34,4 +34,21 @@ export class GameListComponent {
     // A <select> always gives a string: '' means "any".
     this.maxPlayTime.set(value === '' ? null : Number(value));
   }
+
+  protected readonly favoriteIds = signal<string[]>([]);
+
+  // Everything a card needs, derived in one place instead of in the template.
+  protected readonly gameCards = computed(() =>
+    this.filteredGames().map((game) => ({
+      game,
+      isFavorite: this.favoriteIds().includes(game.id),
+    })),
+  );
+
+  protected toggleFavorite(id: string) {
+    // Always return a new array: a mutated array is the same value for the signal.
+    this.favoriteIds.update((ids) =>
+      ids.includes(id) ? ids.filter((favoriteId) => favoriteId !== id) : [...ids, id],
+    );
+  }
 }

@@ -29,9 +29,13 @@
 <p class="result-count">Showing {{ filteredGames().length }} of {{ games.length }} games</p>
 
 <ul class="game-list">
-  @for (game of filteredGames(); track game.id) {
+  @for (card of gameCards(); track card.game.id) {
     <li>
-      <app-game-card [game]="game" />
+      <app-game-card
+        [game]="card.game"
+        [isFavorite]="card.isFavorite"
+        (favoriteToggle)="toggleFavorite(card.game.id)"
+      />
     </li>
   } @empty {
     <li class="empty-state">No games match tonight's plans.</li>
