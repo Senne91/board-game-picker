@@ -1,5 +1,5 @@
 import { Component, computed, inject, signal } from '@angular/core';
-import { form, FormField, FormRoot, min, minLength, required } from '@angular/forms/signals';
+import { form, FormField, FormRoot, max, min, minLength, required } from '@angular/forms/signals';
 import { Router } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
 import { BoardGame, Complexity } from '../../games/board-game';
@@ -14,6 +14,7 @@ interface NewGameForm {
   minPlayers: number | null;
   maxPlayers: number | null;
   playTimeMinutes: number | null;
+  year: number | null;
   complexity: Complexity;
   categories: string[];
 }
@@ -36,6 +37,7 @@ export class NewGameComponent {
     minPlayers: 2,
     maxPlayers: 4,
     playTimeMinutes: 30,
+    year: this.currentYear,
     complexity: 'medium',
     categories: [],
   });
@@ -54,6 +56,9 @@ export class NewGameComponent {
       });
       required(schemaPath.playTimeMinutes, { message: 'Enter the play time.' });
       min(schemaPath.playTimeMinutes, 1, { message: 'At least 1 minute.' });
+      required(schemaPath.year, { message: 'Enter the year.' });
+      min(schemaPath.year, 1900, { message: 'Not before 1900.' });
+      max(schemaPath.year, this.currentYear, { message: 'Not in the future.' });
       minLength(schemaPath.categories, 1, { message: 'Pick at least one category.' });
     },
     {
@@ -61,7 +66,7 @@ export class NewGameComponent {
         // Only runs when the form is valid. Angular shows the error we return on the form.
         action: async (field) => {
           // The validators guarantee that no number is null at this point.
-          const newGame = { ...field().value(), year: this.currentYear } as Omit<BoardGame, 'id'>;
+          const newGame = field().value() as Omit<BoardGame, 'id'>;
 
           try {
             const game = await firstValueFrom(this.gameService.addGame(newGame));

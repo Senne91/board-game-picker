@@ -73,19 +73,18 @@
     </div>
   </div>
 
-  <!--
-    EXERCISE: let the user fill in the year of the game.
-    1. Add year (number | null) to NewGameForm and to the model, starting at the current year.
-       Stop setting the year in the submission action.
-    2. Use the markup below, and show the errors like the other fields.
-    3. Rules: required, at least 1900, at most the current year.
-    Extra: show "Saving…" on the button while the game is being saved.
-
-    <div class="form-field">
-      <label for="year">Year</label>
-      <input id="year" type="number" />
-    </div>
-  -->
+  <div
+    class="form-field"
+    [class.is-invalid]="gameForm.year().touched() && gameForm.year().invalid()"
+  >
+    <label for="year">Year</label>
+    <input id="year" type="number" [formField]="gameForm.year" />
+    @if (gameForm.year().touched()) {
+      @for (error of gameForm.year().errors(); track error) {
+        <p class="field-error">{{ error.message }}</p>
+      }
+    }
+  </div>
 
   <fieldset
     class="form-field"
@@ -118,7 +117,11 @@
 
   <div class="form-actions">
     <button type="submit" class="button button--primary" [disabled]="gameForm().submitting()">
-      Add game
+      @if (gameForm().submitting()) {
+        Saving…
+      } @else {
+        Add game
+      }
     </button>
   </div>
 </form>
