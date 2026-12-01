@@ -31,7 +31,20 @@
 } @else if (gamesResource.isLoading()) {
   <p class="status">Loading games…</p>
 } @else {
-  <p class="result-count">Showing {{ filteredGames().length }} of {{ games().length }} games</p>
+  <p class="result-count">
+    Showing {{ filteredGames().length }} of {{ games().length }} games
+    @if (selectedCategory(); as category) {
+      in
+      <button
+        type="button"
+        class="tag tag--selected"
+        aria-label="Clear the category filter"
+        (click)="selectedCategory.set(null)"
+      >
+        {{ category }} ×
+      </button>
+    }
+  </p>
 
   <ul class="game-list">
     @for (card of gameCards(); track card.game.id) {
@@ -40,6 +53,7 @@
           [game]="card.game"
           [isFavorite]="card.isFavorite"
           (favoriteToggle)="toggleFavorite(card.game.id)"
+          (categorySelect)="selectedCategory.set($event)"
         />
       </li>
     } @empty {

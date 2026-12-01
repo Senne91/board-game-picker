@@ -237,33 +237,3 @@ button.tag {
 // PART 2 - COMPONENT STYLES (commented out)
 // Move each block to the component named in its title.
 // =============================================================================
-
-/* ---------- favorites.component.scss (step 08) ----------
-
-:host {
-  // Fill the page height, like the game list: only the list scrolls.
-  display: flex;
-  flex-direction: column;
-  flex: 1;
-  min-height: 0;
-}
-
-h2 {
-  flex: none;
-  margin: 0 0 var(--space-3);
-}
-
-.game-list {
-  flex: 1;
-  min-height: 0;
-  overflow-y: auto;
-  align-content: start;
-  margin: 0 calc(-1 * var(--space-2));
-  padding: var(--space-1) var(--space-2) var(--space-2);
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-  gap: var(--space-3);
-  list-style: none;
-}
-
----------- end of favorites.component.scss ---------- */

@@ -14,4 +14,7 @@ export class GameCardComponent {
 
   // The card only reports the click; the parent decides what a favorite is.
   readonly favoriteToggle = output<void>();
+
+  // This output sends a value: the category that was clicked.
+  readonly categorySelect = output<string>();
 }

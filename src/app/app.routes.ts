@@ -11,6 +11,11 @@ export const routes: Routes = [
       import('./games/game-detail/game-detail.component').then((m) => m.GameDetailComponent),
   },
   {
+    path: 'favorites',
+    loadComponent: () =>
+      import('./games/favorites/favorites.component').then((m) => m.FavoritesComponent),
+  },
+  {
     path: 'admin/new',
     loadComponent: () =>
       import('./admin/new-game/new-game.component').then((m) => m.NewGameComponent),

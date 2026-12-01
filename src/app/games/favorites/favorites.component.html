@@ -1,0 +1,21 @@
+<h2>Favorites</h2>
+
+@if (gamesResource.error()) {
+  <p class="status status--error">Could not load the games.</p>
+} @else if (gamesResource.isLoading()) {
+  <p class="status">Loading games…</p>
+} @else {
+  <ul class="game-list">
+    @for (game of favoriteGames(); track game.id) {
+      <li>
+        <app-game-card
+          [game]="game"
+          [isFavorite]="true"
+          (favoriteToggle)="removeFavorite(game.id)"
+        />
+      </li>
+    } @empty {
+      <li class="empty-state">No favorites yet.</li>
+    }
+  </ul>
+}

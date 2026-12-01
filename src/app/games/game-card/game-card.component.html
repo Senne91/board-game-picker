@@ -30,7 +30,11 @@
 
   <ul class="tags">
     @for (category of game().categories; track category) {
-      <li class="tag">{{ category }}</li>
+      <li>
+        <button type="button" class="tag" (click)="categorySelect.emit(category)">
+          {{ category }}
+        </button>
+      </li>
     }
   </ul>
 </article>

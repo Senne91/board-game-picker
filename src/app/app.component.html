@@ -17,7 +17,9 @@
         >
       }
     </nav>
-    <p class="app-header__favorites">★ {{ gameService.favoriteIds().length }}</p>
+    <a class="app-header__favorites" routerLink="/favorites"
+      >★ {{ gameService.favoriteIds().length }}</a
+    >
     <label class="login-toggle">
       <input type="checkbox" [checked]="authService.isLoggedIn()" (change)="authService.toggle()" />
       Admin

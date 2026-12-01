@@ -22,18 +22,21 @@ export class GameListComponent {
   protected readonly searchTerm = signal('');
   protected readonly playerCount = signal<number | null>(null);
   protected readonly maxPlayTime = signal<number | null>(null);
+  protected readonly selectedCategory = signal<string | null>(null);
 
   // Recalculates automatically whenever one of the signals it reads changes.
   protected readonly filteredGames = computed(() => {
     const term = this.searchTerm().trim().toLowerCase();
     const players = this.playerCount();
     const maxTime = this.maxPlayTime();
+    const category = this.selectedCategory();
 
     return this.games().filter(
       (game) =>
         game.name.toLowerCase().includes(term) &&
         (players === null || (game.minPlayers <= players && players <= game.maxPlayers)) &&
-        (maxTime === null || game.playTimeMinutes <= maxTime),
+        (maxTime === null || game.playTimeMinutes <= maxTime) &&
+        (category === null || game.categories.includes(category)),
     );
   });
 
