@@ -10,8 +10,18 @@
         ariaCurrentWhenActive="page"
         >Games</a
       >
+      <!-- Hiding the link is only for the user: the guard still protects the route itself. -->
+      @if (authService.isLoggedIn()) {
+        <a routerLink="/admin/new" routerLinkActive="is-active" ariaCurrentWhenActive="page"
+          >Add game</a
+        >
+      }
     </nav>
     <p class="app-header__favorites">★ {{ gameService.favoriteIds().length }}</p>
+    <label class="login-toggle">
+      <input type="checkbox" [checked]="authService.isLoggedIn()" (change)="authService.toggle()" />
+      Admin
+    </label>
   </div>
 </header>
 
