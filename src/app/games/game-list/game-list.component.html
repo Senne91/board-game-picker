@@ -26,18 +26,24 @@
   </label>
 </section>
 
-<p class="result-count">Showing {{ filteredGames().length }} of {{ games.length }} games</p>
+@if (gamesResource.error()) {
+  <p class="status status--error">Could not load the games.</p>
+} @else if (gamesResource.isLoading()) {
+  <p class="status">Loading games…</p>
+} @else {
+  <p class="result-count">Showing {{ filteredGames().length }} of {{ games().length }} games</p>
 
-<ul class="game-list">
-  @for (card of gameCards(); track card.game.id) {
-    <li>
-      <app-game-card
-        [game]="card.game"
-        [isFavorite]="card.isFavorite"
-        (favoriteToggle)="toggleFavorite(card.game.id)"
-      />
-    </li>
-  } @empty {
-    <li class="empty-state">No games match tonight's plans.</li>
-  }
-</ul>
+  <ul class="game-list">
+    @for (card of gameCards(); track card.game.id) {
+      <li>
+        <app-game-card
+          [game]="card.game"
+          [isFavorite]="card.isFavorite"
+          (favoriteToggle)="toggleFavorite(card.game.id)"
+        />
+      </li>
+    } @empty {
+      <li class="empty-state">No games match tonight's plans.</li>
+    }
+  </ul>
+}
