@@ -1,5 +1,5 @@
 import { httpResource } from '@angular/common/http';
-import { Service, signal } from '@angular/core';
+import { Service, Signal, signal } from '@angular/core';
 import { BoardGame } from './board-game';
 
 @Service()
@@ -11,6 +11,11 @@ export class GameService {
   // Call this from a field initializer in a component: httpResource needs an injection context.
   loadGames() {
     return httpResource<BoardGame[]>(() => '/api/games');
+  }
+
+  // The id is a signal: when it changes, the resource fetches the new game.
+  loadGame(id: Signal<string>) {
+    return httpResource<BoardGame>(() => `/api/games/${id()}`);
   }
 
   toggleFavorite(id: string) {

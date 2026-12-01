@@ -1,9 +1,9 @@
 import { Component, inject } from '@angular/core';
-import { GameListComponent } from './games/game-list/game-list.component';
+import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { GameService } from './games/game.service';
 
 @Component({
-  imports: [GameListComponent],
+  imports: [RouterOutlet, RouterLink, RouterLinkActive],
   selector: 'app-root',
   templateUrl: './app.component.html',
   styleUrl: './app.component.scss',

@@ -1,0 +1,43 @@
+<a class="back-link" routerLink="/">← Back to games</a>
+
+@if (gameResource.error()) {
+  <p class="status status--error">Could not load this game.</p>
+} @else if (game(); as game) {
+  <article class="detail">
+    <header class="detail__header">
+      <h2>{{ game.name }}</h2>
+      <span [class]="'badge badge--' + game.complexity">{{ game.complexity }}</span>
+    </header>
+
+    <p>{{ game.description }}</p>
+
+    <dl class="detail__facts">
+      <div>
+        <dt>Players</dt>
+        <dd>
+          @if (game.minPlayers === game.maxPlayers) {
+            {{ game.minPlayers }}
+          } @else {
+            {{ game.minPlayers }}–{{ game.maxPlayers }}
+          }
+        </dd>
+      </div>
+      <div>
+        <dt>Play time</dt>
+        <dd>{{ game.playTimeMinutes }} min</dd>
+      </div>
+      <div>
+        <dt>Year</dt>
+        <dd>{{ game.year }}</dd>
+      </div>
+    </dl>
+
+    <ul class="tags">
+      @for (category of game.categories; track category) {
+        <li class="tag">{{ category }}</li>
+      }
+    </ul>
+  </article>
+} @else {
+  <p class="status">Loading game…</p>
+}

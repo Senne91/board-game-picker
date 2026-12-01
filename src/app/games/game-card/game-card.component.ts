@@ -1,8 +1,9 @@
 import { Component, input, output } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { BoardGame } from '../board-game';
 
 @Component({
-  imports: [],
+  imports: [RouterLink],
   selector: 'app-game-card',
   styleUrl: './game-card.component.scss',
   templateUrl: './game-card.component.html',

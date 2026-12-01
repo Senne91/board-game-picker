@@ -2,10 +2,19 @@
   <div class="app-header__inner">
     <h1 class="app-header__title">Board Game Picker</h1>
     <p class="app-header__tagline">Never bored again.</p>
+    <nav class="app-nav">
+      <a
+        routerLink="/"
+        routerLinkActive="is-active"
+        [routerLinkActiveOptions]="{ exact: true }"
+        ariaCurrentWhenActive="page"
+        >Games</a
+      >
+    </nav>
     <p class="app-header__favorites">★ {{ gameService.favoriteIds().length }}</p>
   </div>
 </header>
 
 <main class="app-main">
-  <app-game-list />
+  <router-outlet />
 </main>

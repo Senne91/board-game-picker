@@ -9,7 +9,9 @@
     ★
   </button>
 
-  <h2 class="game-card__title">{{ game().name }}</h2>
+  <h2 class="game-card__title">
+    <a [routerLink]="['/games', game().id]">{{ game().name }}</a>
+  </h2>
   <p class="game-card__description">{{ game().description }}</p>
 
   <ul class="game-meta">
