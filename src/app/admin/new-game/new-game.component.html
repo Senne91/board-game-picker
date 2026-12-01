@@ -1,2 +1,124 @@
 <h2>Add a game</h2>
-<p>The form follows in step 07.</p>
+
+<form class="form" [formRoot]="gameForm">
+  <div
+    class="form-field"
+    [class.is-invalid]="gameForm.name().touched() && gameForm.name().invalid()"
+  >
+    <label for="name">Name</label>
+    <input id="name" [formField]="gameForm.name" />
+    @if (gameForm.name().touched()) {
+      @for (error of gameForm.name().errors(); track error) {
+        <p class="field-error">{{ error.message }}</p>
+      }
+    }
+  </div>
+
+  <div class="form-field">
+    <label for="description">Description</label>
+    <textarea id="description" rows="3" [formField]="gameForm.description"></textarea>
+  </div>
+
+  <div class="form-row">
+    <div
+      class="form-field"
+      [class.is-invalid]="gameForm.minPlayers().touched() && gameForm.minPlayers().invalid()"
+    >
+      <label for="minPlayers">Min. players</label>
+      <input id="minPlayers" type="number" [formField]="gameForm.minPlayers" />
+      @if (gameForm.minPlayers().touched()) {
+        @for (error of gameForm.minPlayers().errors(); track error) {
+          <p class="field-error">{{ error.message }}</p>
+        }
+      }
+    </div>
+
+    <div
+      class="form-field"
+      [class.is-invalid]="gameForm.maxPlayers().touched() && gameForm.maxPlayers().invalid()"
+    >
+      <label for="maxPlayers">Max. players</label>
+      <input id="maxPlayers" type="number" [formField]="gameForm.maxPlayers" />
+      @if (gameForm.maxPlayers().touched()) {
+        @for (error of gameForm.maxPlayers().errors(); track error) {
+          <p class="field-error">{{ error.message }}</p>
+        }
+      }
+    </div>
+  </div>
+
+  <div class="form-row">
+    <div
+      class="form-field"
+      [class.is-invalid]="
+        gameForm.playTimeMinutes().touched() && gameForm.playTimeMinutes().invalid()
+      "
+    >
+      <label for="playTime">Play time (minutes)</label>
+      <input id="playTime" type="number" [formField]="gameForm.playTimeMinutes" />
+      @if (gameForm.playTimeMinutes().touched()) {
+        @for (error of gameForm.playTimeMinutes().errors(); track error) {
+          <p class="field-error">{{ error.message }}</p>
+        }
+      }
+    </div>
+
+    <div class="form-field">
+      <label for="complexity">Complexity</label>
+      <select id="complexity" [formField]="gameForm.complexity">
+        <option value="light">light</option>
+        <option value="medium">medium</option>
+        <option value="heavy">heavy</option>
+      </select>
+    </div>
+  </div>
+
+  <!--
+    EXERCISE: let the user fill in the year of the game.
+    1. Add year (number | null) to NewGameForm and to the model, starting at the current year.
+       Stop setting the year in the submission action.
+    2. Use the markup below, and show the errors like the other fields.
+    3. Rules: required, at least 1900, at most the current year.
+    Extra: show "Saving…" on the button while the game is being saved.
+
+    <div class="form-field">
+      <label for="year">Year</label>
+      <input id="year" type="number" />
+    </div>
+  -->
+
+  <fieldset
+    class="form-field"
+    [class.is-invalid]="gameForm.categories().touched() && gameForm.categories().invalid()"
+  >
+    <legend>Categories</legend>
+    <div class="checkbox-group">
+      @for (option of categoryOptions(); track option.name) {
+        <label>
+          <input
+            type="checkbox"
+            [checked]="option.checked"
+            (change)="toggleCategory(option.name)"
+          />
+          {{ option.name }}
+        </label>
+      }
+    </div>
+    @if (gameForm.categories().touched()) {
+      @for (error of gameForm.categories().errors(); track error) {
+        <p class="field-error">{{ error.message }}</p>
+      }
+    }
+  </fieldset>
+
+  <!-- Errors on the form itself, such as the error from the submission action. -->
+  @for (error of gameForm().errors(); track error) {
+    <p class="form-error">{{ error.message }}</p>
+  }
+
+  <div class="form-actions">
+    <button type="submit" class="button button--primary" [disabled]="gameForm().submitting()">
+      Add game
+    </button>
+  </div>
+</form>

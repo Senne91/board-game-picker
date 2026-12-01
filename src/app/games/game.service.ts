@@ -1,9 +1,11 @@
-import { httpResource } from '@angular/common/http';
-import { Service, Signal, signal } from '@angular/core';
+import { HttpClient, httpResource } from '@angular/common/http';
+import { inject, Service, Signal, signal } from '@angular/core';
 import { BoardGame } from './board-game';
 
 @Service()
 export class GameService {
+  private readonly http = inject(HttpClient);
+
   // Writable inside the service, read-only for everyone else.
   private readonly _favoriteIds = signal<string[]>([]);
   readonly favoriteIds = this._favoriteIds.asReadonly();
@@ -16,6 +18,11 @@ export class GameService {
   // The id is a signal: when it changes, the resource fetches the new game.
   loadGame(id: Signal<string>) {
     return httpResource<BoardGame>(() => `/api/games/${id()}`);
+  }
+
+  // httpResource is for reading. Writing goes through HttpClient, which returns an observable.
+  addGame(game: Omit<BoardGame, 'id'>) {
+    return this.http.post<BoardGame>('/api/games', game);
   }
 
   toggleFavorite(id: string) {
