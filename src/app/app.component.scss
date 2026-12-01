@@ -32,6 +32,13 @@
     opacity: 0.85;
     font-style: italic;
   }
+
+  &__favorites {
+    margin: 0 0 0 auto;
+    font-weight: 600;
+    color: inherit; // also when it becomes a link
+    text-decoration: none;
+  }
 }
 
 .app-main {
