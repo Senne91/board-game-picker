@@ -2,13 +2,7 @@
   <div class="app-header__inner">
     <h1 class="app-header__title">Board Game Picker</h1>
     <p class="app-header__tagline">Never bored again.</p>
-
-    <!--
-      EXERCISE: show the number of favorites in the header, using the favorites in GameService.
-      Use this markup:
-
-      <p class="app-header__favorites">★ 2</p>
-    -->
+    <p class="app-header__favorites">★ {{ gameService.favoriteIds().length }}</p>
   </div>
 </header>
 

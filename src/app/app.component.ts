@@ -1,5 +1,6 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { GameListComponent } from './games/game-list/game-list.component';
+import { GameService } from './games/game.service';
 
 @Component({
   imports: [GameListComponent],
@@ -7,4 +8,7 @@ import { GameListComponent } from './games/game-list/game-list.component';
   templateUrl: './app.component.html',
   styleUrl: './app.component.scss',
 })
-export class AppComponent {}
+export class AppComponent {
+  // The same GameService instance as in the game list, so the same favorites.
+  protected readonly gameService = inject(GameService);
+}
